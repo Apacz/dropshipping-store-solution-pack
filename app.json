@@ -1,0 +1,283 @@
+{
+  "name": "Dropshipping Store",
+  "title": "Dropshipping Store Operator",
+  "version": "0.1.0",
+  "description": "Operator application shell for a supplier-backed storefront using CMS website scope, Store, SCM, and Documents.",
+  "modules": [
+    "CMS",
+    "Store",
+    "SCM",
+    "Documents"
+  ],
+  "plans": [
+    "PRO",
+    "BUSINESS"
+  ],
+  "color": "emerald",
+  "available": true,
+  "icon": "fa-store",
+  "url": "/app/dropshipping/dashboard",
+  "defaultRoute": "store_dashboard",
+  "pricing_metadata": {
+    "menuProfile": "dropshipping_operator",
+    "solution": "dropshipping",
+    "recommended_upsells": [
+      "supplier catalog connector",
+      "carrier tracking connector",
+      "payment status connector",
+      "accounting export connector",
+      "AI content assistant"
+    ]
+  },
+  "routes": {
+    "store_dashboard": {
+      "path": "/app/dropshipping/dashboard",
+      "scope": "dropshipping",
+      "entityType": "storefront_workspace",
+      "view": "dashboard",
+      "sourceRoute": "store_dashboard"
+    },
+    "website_pages": {
+      "path": "/app/dropshipping/website/pages",
+      "scope": "cms",
+      "entityType": "website_page",
+      "view": "list",
+      "sourceRoute": "app_website_configuration_index"
+    },
+    "content_templates": {
+      "path": "/app/dropshipping/content/templates",
+      "scope": "cms",
+      "entityType": "content_template",
+      "view": "list",
+      "sourceRoute": "app_template_index"
+    },
+    "web_documents": {
+      "path": "/app/dropshipping/documents/web",
+      "scope": "documents",
+      "entityType": "web_document",
+      "view": "list",
+      "sourceRoute": "app_document_web_index"
+    },
+    "product_catalog": {
+      "path": "/app/dropshipping/products",
+      "scope": "store",
+      "entityType": "product",
+      "view": "list",
+      "sourceRoute": "product_list"
+    },
+    "offers": {
+      "path": "/app/dropshipping/offers",
+      "scope": "store",
+      "entityType": "offer",
+      "view": "list",
+      "sourceRoute": "list_offer"
+    },
+    "customer_orders": {
+      "path": "/app/dropshipping/orders",
+      "scope": "store",
+      "entityType": "customer_order",
+      "view": "list",
+      "sourceRoute": "list_final_order"
+    },
+    "supplier_queue": {
+      "path": "/app/dropshipping/suppliers",
+      "scope": "scm",
+      "entityType": "supplier",
+      "view": "queue",
+      "sourceRoute": "app_supplier_index"
+    },
+    "purchase_orders": {
+      "path": "/app/dropshipping/purchase_orders",
+      "scope": "scm",
+      "entityType": "purchase_order",
+      "view": "list",
+      "sourceRoute": "list_order"
+    },
+    "shipment_tracking": {
+      "path": "/app/dropshipping/shipments",
+      "scope": "scm",
+      "entityType": "shipment",
+      "view": "tracking",
+      "sourceRoute": "app_shipping_index"
+    },
+    "route_plans": {
+      "path": "/app/dropshipping/route_plans",
+      "scope": "scm",
+      "entityType": "route_plan",
+      "view": "list",
+      "sourceRoute": "scm_route_plan"
+    },
+    "document_dashboard": {
+      "path": "/app/dropshipping/documents",
+      "scope": "documents",
+      "entityType": "document",
+      "view": "dashboard",
+      "sourceRoute": "app_document_dashboard"
+    },
+    "document_templates": {
+      "path": "/app/dropshipping/documents/templates",
+      "scope": "documents",
+      "entityType": "document_template",
+      "view": "list",
+      "sourceRoute": "app_document_template_index"
+    },
+    "payment_methods": {
+      "path": "/app/dropshipping/payments/methods",
+      "scope": "payment",
+      "entityType": "payment_method",
+      "view": "list",
+      "sourceRoute": "payment_store_index"
+    },
+    "payment_history": {
+      "path": "/app/dropshipping/payments/history",
+      "scope": "payment",
+      "entityType": "payment_event",
+      "view": "list",
+      "sourceRoute": "payment_store_history_index"
+    },
+    "api_tokens": {
+      "path": "/app/dropshipping/integrations/api_tokens",
+      "scope": "cms",
+      "entityType": "api_token",
+      "view": "list",
+      "sourceRoute": "portal_api_access"
+    },
+    "oauth_connections": {
+      "path": "/app/dropshipping/integrations/oauth",
+      "scope": "cms",
+      "entityType": "oauth_connection",
+      "view": "list",
+      "sourceRoute": "linker_account_view"
+    },
+    "marketplace_channels": {
+      "path": "/app/dropshipping/integrations/marketplaces",
+      "scope": "marketplace",
+      "entityType": "marketplace_channel",
+      "view": "list",
+      "sourceRoute": "marketplace_home"
+    },
+    "supplier_catalog_sync": {
+      "path": "/app/dropshipping/integrations/supplier_catalog",
+      "scope": "scm",
+      "entityType": "supplier_catalog_sync",
+      "view": "review",
+      "sourceRoute": "app_supplier_index"
+    },
+    "carrier_webhooks": {
+      "path": "/app/dropshipping/integrations/carrier_webhooks",
+      "scope": "scm",
+      "entityType": "carrier_webhook",
+      "view": "list",
+      "sourceRoute": "app_shipping_index"
+    },
+    "payment_status": {
+      "path": "/app/dropshipping/integrations/payment_status",
+      "scope": "payment",
+      "entityType": "payment_status",
+      "view": "review",
+      "sourceRoute": "payment_store_history_index"
+    },
+    "accounting_export": {
+      "path": "/app/dropshipping/integrations/accounting_export",
+      "scope": "documents",
+      "entityType": "accounting_export",
+      "view": "handoff",
+      "sourceRoute": "app_document_dashboard"
+    }
+  },
+  "menu": {
+    "Dashboard": "store_dashboard",
+    "Storefront & CMS": {
+      "Website scope": "website_pages",
+      "CMS templates": "content_templates",
+      "Web documents": "web_documents"
+    },
+    "Products & Offers": {
+      "Product catalog": "product_catalog",
+      "Offers and prices": "offers"
+    },
+    "Supplier Orders": {
+      "Customer orders": "customer_orders",
+      "Suppliers": "supplier_queue",
+      "Purchase orders": "purchase_orders"
+    },
+    "Shipments & Returns": {
+      "Shipment tracking": "shipment_tracking",
+      "Route plans": "route_plans"
+    },
+    "Documents & Evidence": {
+      "Document dashboard": "document_dashboard",
+      "Document templates": "document_templates"
+    },
+    "Integrations": {
+      "Supplier catalog sync": "supplier_catalog_sync",
+      "Carrier webhooks": "carrier_webhooks",
+      "Payment status": "payment_status",
+      "Accounting export": "accounting_export",
+      "Marketplace channels": "marketplace_channels",
+      "API tokens": "api_tokens",
+      "OAuth connections": "oauth_connections",
+      "Payment methods": "payment_methods",
+      "Payment history": "payment_history"
+    }
+  },
+  "entityType": "dropshipping_workspace",
+  "view": "dashboard",
+  "requiresInitialSetup": true,
+  "onboardingChecklist": [
+    {
+      "id": "storefront_scope",
+      "label": "Confirm storefront scope, policy pages, and launch market",
+      "required": true
+    },
+    {
+      "id": "supplier_catalog",
+      "label": "Connect or upload first supplier catalog sample",
+      "required": true
+    },
+    {
+      "id": "order_flow",
+      "label": "Configure customer order to supplier PO handoff",
+      "required": true
+    },
+    {
+      "id": "exceptions",
+      "label": "Assign owners for stock, shipment, return, and refund exceptions",
+      "required": true
+    },
+    {
+      "id": "sandbox_connectors",
+      "label": "Keep supplier, carrier, payment, accounting, and marketplace connectors sandboxed until certified",
+      "required": true
+    }
+  ],
+  "pilotWorkflows": [
+    {
+      "id": "catalog_import_review",
+      "routes": [
+        "supplier_catalog_sync",
+        "product_catalog",
+        "offers"
+      ],
+      "successCriteria": "One supplier catalog is mapped, reviewed, and ready for controlled publish."
+    },
+    {
+      "id": "order_to_supplier_po",
+      "routes": [
+        "customer_orders",
+        "supplier_queue",
+        "purchase_orders"
+      ],
+      "successCriteria": "One test order creates a supplier action with owner and exception lane."
+    },
+    {
+      "id": "shipment_return_evidence",
+      "routes": [
+        "shipment_tracking",
+        "document_dashboard",
+        "payment_status"
+      ],
+      "successCriteria": "Shipment and return exceptions collect evidence before customer/refund action."
+    }
+  ]
+}

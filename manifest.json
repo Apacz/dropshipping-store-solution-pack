@@ -1,0 +1,157 @@
+{
+  "packageName": "dropshipping-store-solution-pack",
+  "displayName": "Dropshipping Store Solution Pack",
+  "version": "0.1.0",
+  "scope": "solution",
+  "description": "Parent package for launching and operating a dropshipping storefront with CMS/website scope, Store, SCM, Documents, and integration workflow controls.",
+  "dependsOn": [
+    "CMS",
+    "Store",
+    "SCM",
+    "Documents"
+  ],
+  "maturity": "pilot_ready",
+  "minimumModuleRequirements": [
+    "CMS",
+    "Store",
+    "SCM",
+    "Documents"
+  ],
+  "installAndChoose": {
+    "enabled": true,
+    "defaultSelection": [
+      "CMS",
+      "Store",
+      "SCM",
+      "Documents"
+    ],
+    "optionalSelection": [
+      "dropshipping-supplier-catalog-connector-pack",
+      "dropshipping-carrier-tracking-connector-pack",
+      "dropshipping-payment-status-connector-pack",
+      "dropshipping-accounting-export-connector-pack",
+      "dropshipping-marketplace-channel-connector-pack",
+      "email-notification-integration",
+      "ai-content-assistant"
+    ],
+    "cta": {
+      "label": "Install & choose dropshipping stack",
+      "url": "https://robo-meister.com/package/install-and-choose/Global%20Setting/dropshipping-store-solution-pack.json?solution=dropshipping&choose=CMS,Store,SCM,Documents,dropshipping-supplier-catalog-connector-pack,dropshipping-carrier-tracking-connector-pack,dropshipping-payment-status-connector-pack,dropshipping-accounting-export-connector-pack,dropshipping-marketplace-channel-connector-pack,email-notification-integration,ai-content-assistant"
+    }
+  },
+  "applicationShell": {
+    "menuProfile": "dropshipping_operator",
+    "recommendedMenu": [
+      {
+        "label": "Storefront & CMS",
+        "module": "CMS",
+        "routes": [
+          "website_pages",
+          "landing_pages",
+          "content_blocks",
+          "seo_metadata"
+        ]
+      },
+      {
+        "label": "Products & Offers",
+        "module": "Store",
+        "routes": [
+          "product_catalog",
+          "pricing_rules",
+          "offer_reviews",
+          "collection_pages"
+        ]
+      },
+      {
+        "label": "Supplier Orders",
+        "module": "SCM",
+        "routes": [
+          "supplier_queue",
+          "purchase_orders",
+          "stock_exceptions",
+          "shipment_tracking"
+        ]
+      },
+      {
+        "label": "Documents & Evidence",
+        "module": "Documents",
+        "routes": [
+          "supplier_documents",
+          "invoices",
+          "return_evidence",
+          "audit_trail"
+        ]
+      },
+      {
+        "label": "Integrations",
+        "module": "CMS",
+        "routes": [
+          "supplier_catalog_sync",
+          "carrier_webhooks",
+          "payment_status",
+          "accounting_export",
+          "marketplace_channels"
+        ]
+      }
+    ]
+  },
+  "exports": {
+    "bundleReadme": "README.md",
+    "solutionMetadata": "../../solution/packs/dropshipping-store.meta.json",
+    "solutionFunnel": "../../solution/packs/dropshipping-store.funnel.json",
+    "solutionOnboarding": "../../solution/packs/dropshipping-store.onboarding.json",
+    "readinessAssessment": "../../solution/packs/dropshipping-store-readiness.md",
+    "applicationShell": "app.json",
+    "smokeChecklist": "../../solution/packs/dropshipping-store.smoke.json",
+    "typeDefinitions": "types/type_definitions.json"
+  },
+  "storeMetadata": {
+    "storeTitle": "Dropshipping Store Solution Pack",
+    "storeSummary": "Install a storefront-oriented workspace that combines website/CMS, Store, SCM, Documents, and integrations for supplier-backed ecommerce operations.",
+    "solutionScope": "Dropshipping",
+    "subscriptionRelation": "Parent bundle for /solution/dropshipping install-and-choose onboarding.",
+    "includedCapabilities": [
+      "website_scope_storefront_bootstrap",
+      "cms_landing_page_and_content_blocks",
+      "store_catalog_and_offer_management",
+      "supplier_order_queue",
+      "scm_purchase_order_and_stock_exception_flow",
+      "document_evidence_and_invoice_attachment",
+      "supplier_catalog_sync_placeholders",
+      "carrier_tracking_webhook_placeholders",
+      "payment_status_and_refund_handoff",
+      "accounting_export_handoff",
+      "returns_and_supplier_claim_evidence",
+      "operator_menu_profile",
+      "application_shell_app_json",
+      "certified_supplier_catalog_connector_pack",
+      "certified_carrier_tracking_connector_pack",
+      "certified_payment_status_connector_pack",
+      "certified_accounting_export_connector_pack",
+      "certified_marketplace_channel_connector_pack",
+      "dropshipping_customer_type",
+      "supplier_onboarding_project_type",
+      "dropshipping_exception_risk_type",
+      "pilot_workflow_checklist"
+    ],
+    "roadmapTodo": [
+      "wire live marketplace listing to this parent package",
+      "keep module requirements aligned with production registry names: CMS, Store, SCM, Documents",
+      "add provider-specific live connector certification after sandbox pilots",
+      "add first-run workflow templates for catalog import, order routing, returns, and supplier scorecards",
+      "collect HTTP smoke evidence for install-and-choose CTA and dropshipping menu profile in a dependency-complete environment"
+    ],
+    "funnelRef": "../../solution/packs/dropshipping-store.funnel.json",
+    "onboardingRef": "../../solution/packs/dropshipping-store.onboarding.json",
+    "readinessRef": "../../solution/packs/dropshipping-store-readiness.md",
+    "certifiedConnectorPacks": [
+      "dropshipping-supplier-catalog-connector-pack",
+      "dropshipping-carrier-tracking-connector-pack",
+      "dropshipping-payment-status-connector-pack",
+      "dropshipping-accounting-export-connector-pack",
+      "dropshipping-marketplace-channel-connector-pack"
+    ],
+    "smokeChecklistRef": "../../solution/packs/dropshipping-store.smoke.json"
+  },
+  "rolloutStatus": "pilot_ready"
+}

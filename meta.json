@@ -1,0 +1,58 @@
+{
+  "channel": "apps",
+  "id": "dropshipping-store-solution-pack",
+  "key": "dropshipping-store-solution-pack",
+  "name": "dropshipping-store-solution-pack",
+  "title": "Dropshipping Store Solution Pack",
+  "version": "0.1.0",
+  "type": "bundle",
+  "entry": "manifest.json",
+  "description": "Parent solution bundle for dropshipping storefront onboarding with required CMS, Store, SCM, Documents, and integration modules plus install-and-choose flow.",
+  "tags": [
+    "dropshipping",
+    "ecommerce",
+    "store",
+    "cms",
+    "api-cms",
+    "website-scope",
+    "documents",
+    "scm",
+    "supplier",
+    "catalog-sync",
+    "carrier-tracking",
+    "returns",
+    "install-and-choose",
+    "pilot"
+  ],
+  "dependencies": [
+    "CMS",
+    "Store",
+    "SCM",
+    "Documents"
+  ],
+  "files": [
+    "manifest.json",
+    "meta.json",
+    "app.json",
+    "README.md",
+    "types/type_definitions.json"
+  ],
+  "relatedSolutionAssets": [
+    "../../solution/packs/dropshipping-store.meta.json",
+    "../../solution/packs/dropshipping-store.funnel.json",
+    "../../solution/packs/dropshipping-store.onboarding.json",
+    "../../solution/packs/dropshipping-store-readiness.md",
+    "../../solution/packs/dropshipping-store.smoke.json"
+  ],
+  "applications": [
+    "Dropshipping Store"
+  ],
+  "on_install": {
+    "create_type_definitions": [
+      "types/type_definitions.json"
+    ],
+    "open_application": "app.json",
+    "show_checklist": "app.json#onboardingChecklist"
+  },
+  "maturity": "pilot_ready"
+}

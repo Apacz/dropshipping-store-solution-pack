@@ -1,0 +1,111 @@
+{
+  "type": "type_definitions",
+  "definitions": [
+    {
+      "object_kind": "client",
+      "code": "dropshipping_customer",
+      "definition_code": "dropshipping_customer",
+      "name": "Dropshipping Customer",
+      "description": "Customer profile for storefront order, delivery, return, and support context.",
+      "definition_version": "0.1.0",
+      "source_pack_code": "dropshipping_store",
+      "source_pack_version": "0.1.0",
+      "fields": {
+        "marketplace_channel": "optional",
+        "delivery_country": "optional",
+        "return_policy_acknowledged": "optional"
+      },
+      "mapping_rules": {
+        "universal_input": {
+          "aliases": [
+            "dropshipping customer",
+            "store customer",
+            "marketplace buyer"
+          ],
+          "route": "app_client_new_json",
+          "json": true
+        }
+      },
+      "field_labels": {
+        "marketplace_channel": "Marketplace/channel",
+        "delivery_country": "Delivery country",
+        "return_policy_acknowledged": "Return policy acknowledged"
+      }
+    },
+    {
+      "object_kind": "project",
+      "code": "supplier_onboarding",
+      "definition_code": "dropshipping_supplier_onboarding",
+      "name": "Supplier Onboarding",
+      "description": "Project definition for validating a supplier catalog, terms, documents, shipping promises, and exception owners before live orders.",
+      "definition_version": "0.1.0",
+      "source_pack_code": "dropshipping_store",
+      "source_pack_version": "0.1.0",
+      "fields": {
+        "supplier": "required",
+        "catalog_source": "required",
+        "shipping_promise": "optional",
+        "return_policy": "required",
+        "go_live_gate": "required"
+      },
+      "mapping_rules": {
+        "universal_input": {
+          "aliases": [
+            "supplier onboarding",
+            "supplier setup",
+            "catalog onboarding"
+          ],
+          "route": "app_project_new",
+          "route_params": {
+            "format": ".json"
+          },
+          "json": true
+        }
+      },
+      "field_labels": {
+        "supplier": "Supplier",
+        "catalog_source": "Catalog source",
+        "shipping_promise": "Shipping promise",
+        "return_policy": "Return policy",
+        "go_live_gate": "Go-live gate"
+      }
+    },
+    {
+      "object_kind": "risk",
+      "code": "dropshipping_exception",
+      "definition_code": "dropshipping_exception_risk",
+      "name": "Dropshipping Exception",
+      "description": "Risk definition for stock mismatch, price drift, supplier delay, shipment exception, return claim, or refund handoff.",
+      "definition_version": "0.1.0",
+      "source_pack_code": "dropshipping_store",
+      "source_pack_version": "0.1.0",
+      "fields": {
+        "order_ref": "optional",
+        "supplier": "required",
+        "exception_type": "required",
+        "customer_impact": "optional",
+        "owner": "required"
+      },
+      "mapping_rules": {
+        "universal_input": {
+          "aliases": [
+            "dropshipping exception",
+            "stock mismatch",
+            "supplier delay",
+            "shipment exception",
+            "return claim"
+          ],
+          "route": "new_risk_json",
+          "json": true
+        }
+      },
+      "field_labels": {
+        "order_ref": "Order reference",
+        "supplier": "Supplier",
+        "exception_type": "Exception type",
+        "customer_impact": "Customer impact",
+        "owner": "Owner"
+      }
+    }
+  ]
+}
